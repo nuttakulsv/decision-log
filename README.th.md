@@ -5,7 +5,6 @@
 บันทึกการตัดสินใจเชิงสถาปัตยกรรม (ADR) ที่มีคนอ่านจริง เพราะมันไปโผล่ใน pull request ที่แก้โค้ดส่วนนั้นพอดี
 
 [![CI](https://github.com/nuttakulsv/decision-log/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/decision-log/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/decision-log-cli.svg)](https://www.npmjs.com/package/decision-log-cli)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![คอมเมนต์ที่ decision-log โพสต์ใน pull request ที่แก้ stock client และโมดูล orders](docs/pr-comment.th.png)
@@ -13,9 +12,9 @@
 <sub>คอมเมนต์ที่ Action โพสต์ใน pull request ของ [examples/shop-api](examples/shop-api) ที่แก้ stock client กับโมดูล orders วาดจากข้อมูลชุดเดียวกับที่ Action ใช้</sub>
 
 ```bash
-npx decision-log-cli init --lang th
-npx decision-log-cli new "ใช้ PostgreSQL กับระบบออเดอร์" --area "src/orders/**"
-npx decision-log-cli affected --base origin/main
+npx github:nuttakulsv/decision-log init --lang th
+npx github:nuttakulsv/decision-log new "ใช้ PostgreSQL กับระบบออเดอร์" --area "src/orders/**"
+npx github:nuttakulsv/decision-log affected --base origin/main
 ```
 
 ## หน้าตาตอนใช้งาน
@@ -23,7 +22,7 @@ npx decision-log-cli affected --base origin/main
 ตัวอย่างจาก [examples/shop-api](examples/shop-api) ซึ่งเป็น backend เล็ก ๆ ที่มีการตัดสินใจ 8 เรื่อง
 
 ```console
-$ npx decision-log-cli list
+$ npx github:nuttakulsv/decision-log list
 ID        STATUS      DATE        TITLE
 ADR-0001  accepted    2024-05-06  Record architecture decisions
 ADR-0002  accepted    2024-05-20  เก็บจำนวนเงินเป็นสตางค์แบบจำนวนเต็ม
@@ -34,7 +33,7 @@ ADR-0006  accepted    2025-01-20  Use gRPC for the stock service
 ADR-0007  accepted    2025-02-10  Send notifications with the LINE Messaging API
 ADR-0008  deprecated  2026-05-18  Cache product prices in Redis
 
-$ npx decision-log-cli affected src/clients/stock.client.ts src/orders/order.service.ts
+$ npx github:nuttakulsv/decision-log affected src/clients/stock.client.ts src/orders/order.service.ts
 ADR-0006  accepted  Use gRPC for the stock service
     src/clients/stock.client.ts
 ADR-0002  accepted  เก็บจำนวนเงินเป็นสตางค์แบบจำนวนเต็ม
@@ -42,7 +41,7 @@ ADR-0002  accepted  เก็บจำนวนเงินเป็นสตา
 ADR-0003  superseded by ADR-0006  Call the stock service over REST
     src/clients/stock.client.ts
 
-$ npx decision-log-cli check
+$ npx github:nuttakulsv/decision-log check
 8 decisions, 0 errors, 0 warnings
 ```
 
@@ -72,8 +71,8 @@ areas:
 ## ติดตั้ง
 
 ```bash
-npm install --save-dev decision-log-cli
-npx decision-log-cli --help
+npm install --save-dev github:nuttakulsv/decision-log
+npx github:nuttakulsv/decision-log --help
 ```
 
 คำสั่งที่ติดตั้งมาชื่อ `decision-log` เวลาเขียน script ใน `package.json` ใช้ `"adr": "decision-log"` ได้เลย แต่ถ้าเรียกผ่าน `npx` ให้ใช้ชื่อแพ็กเกจ `decision-log-cli` เพราะบน npm มีแพ็กเกจอื่นใช้ชื่อ `decision-log` อยู่
@@ -164,13 +163,13 @@ PR ที่มาจาก fork จะได้ token แบบอ่านอ�
 ### ตรวจใน CI
 
 ```yaml
-- run: npx decision-log-cli check --strict
+- run: npx github:nuttakulsv/decision-log check --strict
 ```
 
 ### เอาหน้าเว็บขึ้น GitHub Pages
 
 ```yaml
-- run: npx decision-log-cli site -o site --title "Shop API decisions" --source-url "https://github.com/${{ github.repository }}/blob/main"
+- run: npx github:nuttakulsv/decision-log site -o site --title "Shop API decisions" --source-url "https://github.com/${{ github.repository }}/blob/main"
 - uses: actions/upload-pages-artifact@v5
   with:
     path: site
@@ -185,18 +184,18 @@ PR ที่มาจาก fork จะได้ token แบบอ่านอ�
 ถ้าจะแปลง
 
 ```console
-$ npx decision-log-cli check
+$ npx github:nuttakulsv/decision-log check
 doc/adr/0001-record-architecture-decisions.md: warning: no frontmatter (adr-tools/log4brains style); run "decision-log migrate" to convert
 doc/adr/0002-use-rest-for-http-2-clients.md: warning: no frontmatter (adr-tools/log4brains style); run "decision-log migrate" to convert
 doc/adr/0003-use-grpc.md: warning: no frontmatter (adr-tools/log4brains style); run "decision-log migrate" to convert
 3 decisions, 0 errors, 3 warnings
 
-$ npx decision-log-cli migrate --write
+$ npx github:nuttakulsv/decision-log migrate --write
 migrated doc/adr/0001-record-architecture-decisions.md (accepted)
 migrated doc/adr/0002-use-rest-for-http-2-clients.md (superseded)
 migrated doc/adr/0003-use-grpc.md (accepted)
 
-$ npx decision-log-cli check
+$ npx github:nuttakulsv/decision-log check
 3 decisions, 0 errors, 0 warnings
 ```
 
